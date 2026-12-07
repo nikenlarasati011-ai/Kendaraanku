@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Petualangan Dunia Kendaraan - TK B</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky: #38bdf8;
+      --sun: #facc15;
+      --green: #22c55e;
+      --green-dark: #15803d;
+      --orange: #f97316;
+      --orange-dark: #c2410c;
+      --blue: #3b82f6;
+      --blue-dark: #1d4ed8;
+      --purple: #8b5cf6;
+      --purple-dark: #6d28d9;
+      --pink: #ec4899;
+      --text: #1e293b;
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Fredoka', sans-serif;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 50%, #fef08a 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header Navigasi Atas */
+    .topbar {
+      background: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .controls { display: flex; gap: 10px; }
+    .btn-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      border-bottom: 4px solid #d97706;
+      background: var(--sun);
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-circle:active { transform: translateY(3px); border-bottom-width: 1px; }
+    .btn-circle.off { background: #cbd5e1; border-bottom-color: #64748b; opacity: 0.75; }
+
+    /* Layout Utama */
+    .container {
+      flex: 1;
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .screen { display: none; animation: popIn 0.35s ease; }
+    .screen.active { display: block; }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Tombol Besar Ramah Anak */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 28px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.12s;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+    .btn:active { transform: translateY(4px); }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 10px 18px; font-size: 1rem; }
+    .btn-green { background: var(--green); border-bottom: 6px solid var(--green-dark); }
+    .btn-blue { background: var(--blue); border-bottom: 6px solid var(--blue-dark); }
+    .btn-orange { background: var(--orange); border-bottom: 6px solid var(--orange-dark); }
+    .btn-purple { background: var(--purple); border-bottom: 6px solid var(--purple-dark); }
+    .btn-red { background: #ef4444; border-bottom: 6px solid #b91c1c; }
+
+    /* Halaman Pembuka & Animasi Darat, Air, Udara */
+    .hero-box { text-align: center; }
+    .animated-scene {
+      position: relative;
+      height: 190px;
+      max-width: 600px;
+      margin: 0 auto 18px;
+      border-radius: var(--radius);
+      overflow
